@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: AlexZXu/smoke-aware
-          ref: phase-1-airfire
+          ref: main
           sparse-checkout: pipeline
       - uses: actions/setup-python@v5
         with:
