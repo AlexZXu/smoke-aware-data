@@ -1,12 +1,18 @@
 # smoke-aware-data
 
-Hourly PM2.5 readings for [Smoke Aware](https://github.com/AlexZXu/smoke-aware), one JSON file per day.
+Hourly PM2.5, smoke, fires and weather for [Smoke Aware](https://github.com/AlexZXu/smoke-aware), as JSON files.
 
 The files are on the [`data` branch](https://github.com/AlexZXu/smoke-aware-data/tree/data), not this one. This branch only holds the job that updates them.
 
 ## Layout
 
     days/YYYY/YYYY-MM-DD.json    one day, every monitor that reported
+    smoke/YYYY/YYYY-MM-DD.json   smoke outlines, fire detections and large incidents, from 2018
+    conditions/YYYY/YYYY-MM-DD.json   weather, fires, normal PM2.5 and smoke label at each monitor, from 2018
+    history/ID.json              every day of one monitor from 2018 to 2025
+    history-now/ID.json          the same from 2026 on
+    monitors.json                every monitor since 2018, with its first and last day
+    timeline.json                per day since 2010: monitors reporting, how many were unhealthy, smoke days
     index.json                   latest date, time of the last update, which feeds responded
 
 A day file looks like this:
@@ -49,4 +55,4 @@ AirNow data is preliminary and has not been through EPA's validation. High PM2.5
 
 ## Updates
 
-A GitHub Actions job runs every three hours and rebuilds the last four days, because readings arrive late. The `data` branch is always a single commit that the job replaces, so its history does not grow. The code is in [`pipeline/`](https://github.com/AlexZXu/smoke-aware/tree/phase-1-airfire/pipeline) of the site's repo.
+A GitHub Actions job is scheduled every three hours and rebuilds the last four days of `days/` and `smoke/`, because readings arrive late. The first run after 12:00 UTC also brings `conditions/`, `history-now/`, `monitors.json` and `timeline.json` up to yesterday. The `data` branch is always a single commit that the job replaces, so its history does not grow. The code is in [`pipeline/`](https://github.com/AlexZXu/smoke-aware/tree/main/pipeline) of the site's repo.

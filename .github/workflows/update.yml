@@ -13,9 +13,9 @@ concurrency: data
 jobs:
   update:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
-      # The pipeline lives in the site's repo. Change ref to main once it is merged there.
+      # The pipeline lives in the site's repo
       - uses: actions/checkout@v4
         with:
           repository: AlexZXu/smoke-aware
@@ -24,5 +24,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - run: pip install numpy==2.5.5 pyarrow==23.0.1
       - run: python3 -m unittest pipeline.test_pipeline
       - run: pipeline/publish.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}"
