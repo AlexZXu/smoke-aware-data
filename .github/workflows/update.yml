@@ -3,6 +3,8 @@ name: Update data
 on:
   schedule:
     - cron: "17 */3 * * *"
+    # GitHub often skips or delays runs. More tries after 12:00 UTC get yesterday finished sooner.
+    - cron: "37 12-14 * * *"
   workflow_dispatch:
 
 permissions:

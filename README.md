@@ -55,4 +55,4 @@ AirNow data is preliminary and has not been through EPA's validation. High PM2.5
 
 ## Updates
 
-A GitHub Actions job is scheduled every three hours and rebuilds the last four days of `days/` and `smoke/`, because readings arrive late. The first run after 12:00 UTC also brings `conditions/`, `history-now/`, `monitors.json` and `timeline.json` up to yesterday. The `data` branch is always a single commit that the job replaces, so its history does not grow. The code is in [`pipeline/`](https://github.com/AlexZXu/smoke-aware/tree/main/pipeline) of the site's repo.
+A GitHub Actions job is scheduled every three hours, with extra runs from 12:37 to 14:37 UTC, and rebuilds the last four days of `days/` and `smoke/`, because readings arrive late. The first run after 12:00 UTC also brings `conditions/`, `history-now/`, `monitors.json` and `timeline.json` up to yesterday. The `data` branch is always a single commit that the job replaces, so its history does not grow. The code is in [`pipeline/`](https://github.com/AlexZXu/smoke-aware/tree/main/pipeline) of the site's repo.
